@@ -359,7 +359,7 @@ install_tree "$WORK/theme/$THEME_NAME" "$THEME_DIR"
 ok "Theme Empire-Mist → $THEME_DIR"
 
 mkdir -p -- "$EMPIRE_HOME"
-install_tree "$REPO_DIR/assets" "$EMPIRE_HOME/icons"
+install_tree "$REPO_DIR/assets/icons" "$EMPIRE_HOME/icons"
 MENU_ICON_PATH="$EMPIRE_HOME/icons/empire-lambda-symbolic.svg"
 
 if (( DO_SHELL )); then

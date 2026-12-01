@@ -3,6 +3,7 @@
   Empire Cinnamon — Mist Edition: rendered MOCK-UP of the bar (not a screenshot of Cinnamon).
   Sizes and colours follow the theme files: 26 px bar, 22 px capsules (2 px margin),
   18 px app icons, 16 px status icons, DejaVu Sans / DejaVu Serif (Mint's default families).
+  Background: assets/wallpaper/empire-mist-forest.jpg.
   ?popups=1 opens the calendar, the power menu and a workspace tooltip.
   Rendered to PNG by docs/render-mockups.js (Playwright).
 -->
@@ -23,19 +24,10 @@
   body {
     font: 13px/1 "DejaVu Sans", sans-serif;
     color: var(--mist);
-    background:
-      radial-gradient(1200px 500px at 30% 78%, rgba(184, 213, 224, 0.10), transparent 70%),
-      radial-gradient(900px 420px at 78% 64%, rgba(184, 213, 224, 0.08), transparent 70%),
-      linear-gradient(180deg, #2b3c47 0%, #1f2d36 45%, #16222a 100%);
+    /* the Empire Mist wallpaper (assets/wallpaper), scaled like Cinnamon's "Zoom" */
+    background: #101820 url("../assets/wallpaper/empire-mist-forest.jpg") center / cover no-repeat;
     position: relative;
   }
-  /* stylised "misty hills" stand-in wallpaper */
-  .hill { position: absolute; left: -10%; width: 120%; border-radius: 50% 50% 0 0; }
-  .h1 { bottom: -380px; height: 700px; background: #1a2730; opacity: .9; }
-  .h2 { bottom: -520px; height: 760px; left: 20%; width: 110%; background: #141f27; }
-  .h3 { bottom: -600px; height: 760px; left: -40%; width: 100%; background: #111a21; }
-  .fog { position: absolute; left: 0; right: 0; bottom: 210px; height: 160px;
-         background: linear-gradient(180deg, transparent, rgba(184, 213, 224, .10), transparent); }
 
   /* ───────────────────────────── panel (26 px, opaque) */
   .panel {
@@ -136,13 +128,12 @@
 </style>
 </head>
 <body>
-  <div class="hill h1"></div><div class="hill h2"></div><div class="hill h3"></div><div class="fog"></div>
 
   <!-- ═══════════════════════ the bar -->
   <div class="panel" id="panel">
     <div class="zone left">
       <div class="applet" title="Menu">
-        <!-- assets/empire-lambda-symbolic.svg at 18 px -->
+        <!-- assets/icons/empire-lambda-symbolic.svg at 18 px -->
         <svg width="18" height="18" viewBox="0 0 16 16"><path fill="#B8D5E0" d="M6.9 1.5h2.2L14.6 14.5h-2.3L8 3.9 3.7 14.5H1.4z"/></svg>
       </div>
       <div class="ages">
@@ -225,7 +216,7 @@
 
   <div class="label">
     <b>MAQUETA</b> renderizada en HTML con las medidas y colores del tema — <b>no es una captura de Cinnamon</b>.<br>
-    <span>Fondo e iconos de apps de ejemplo: el instalador no cambia tu wallpaper y cada app mostrará su propio icono.</span>
+    <span>Fondo: el wallpaper Empire Mist (assets/wallpaper). Iconos de apps de ejemplo: cada app mostrará su propio icono.</span>
   </div>
 
 <script>

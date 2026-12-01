@@ -10,7 +10,7 @@ Una sola barra arriba, fina y opaca, con la paleta "Mist" de [Empire Plasma](htt
 ![Maqueta: la barra sola, a doble tamaño](docs/preview-bar@2x.png)
 
 > **Sobre las imágenes:** son una **maqueta renderizada** (`docs/mockup.html` → Playwright) con las medidas y colores del tema.
-> **No son capturas de Cinnamon.** El fondo y los iconos de apps son de ejemplo: el instalador no cambia tu wallpaper, y cada app muestra su propio icono.
+> **No son capturas de Cinnamon.** El fondo es el [wallpaper del tema](#wallpaper); los iconos de apps son de ejemplo, porque cada app muestra el suyo.
 > Este repositorio se escribió y probó en un contenedor sin escritorio. Mira [Estado de verificación](#estado-de-verificación).
 
 ---
@@ -38,7 +38,7 @@ Además:
 - **Prompt** para bash, zsh y fish: `Λ ~/proyectos ›`. Si el último comando falla: `Λ ~/proyectos ×127 ›`.
 - **Escritorios**: exactamente tres, fijos (no dinámicos), llamados *Dark Age*, *Feudal Age* y *Castle Age*. Los nombres aparecen solo en los tooltips y en el OSD; la barra muestra `I II III`.
 
-**No se tocan:** wallpaper, distribuciones de teclado, iconos de apps, fuentes del sistema, kernel, drivers, Steam, Proton, OBS, energía, arranque ni servicios. **No se instala ningún paquete.**
+**No se tocan:** wallpaper (el del tema viene en el repo y se pone a mano, ver [Wallpaper](#wallpaper)), distribuciones de teclado, iconos de apps, fuentes del sistema, kernel, drivers, Steam, Proton, OBS, energía, arranque ni servicios. **No se instala ningún paquete.**
 
 ### Paleta "Mist"
 
@@ -66,6 +66,24 @@ Los colores semánticos se mantienen, pero desaturados hacia la niebla: error `#
 | I II III | `workspace-switcher@cinnamon.org` solo muestra números arábigos o miniaturas. | Applet propio **Empire Ages**. |
 | Un solo ⏻ con 5 acciones | `user@cinnamon.org` muestra tu avatar y no tiene Sleep ni Restart por separado. | Applet propio **Empire Power**, que usa solo acciones nativas. |
 | Apps GTK 4 con libadwaita | Ignoran los temas GTK. | Se marca la preferencia oscura (`org.x.apps.portal color-scheme`), así que usan su estilo oscuro propio, no la paleta Mist. |
+
+### Wallpaper
+
+La barra y la paleta están pensadas para el bosque con niebla de `assets/wallpaper/empire-mist-forest.jpg` (2000×1333). El instalador **no** cambia tu fondo. Para ponerlo, cópialo fuera del repo, así sigue ahí aunque borres la carpeta:
+
+```bash
+mkdir -p ~/Pictures/Wallpapers && cp assets/wallpaper/empire-mist-forest.jpg ~/Pictures/Wallpapers/
+```
+
+```bash
+gsettings set org.cinnamon.desktop.background picture-uri "file://$HOME/Pictures/Wallpapers/empire-mist-forest.jpg"
+```
+
+```bash
+gsettings set org.cinnamon.desktop.background picture-options zoom
+```
+
+O con el ratón: *clic derecho en el escritorio → Change Desktop Background → +* y elige la imagen. En pantallas de más de 2000 px de ancho se verá algo escalada.
 
 ---
 
@@ -327,7 +345,9 @@ empire-cinnamon/
 │   ├── empire-ages@empire-mist/    I II III
 │   └── empire-power@empire-mist/   ⏻
 ├── theme/Empire-Mist/              cinnamon/, gtk-3.0/, gtk-4.0/ (capas sobre Mint-Y-Dark-Grey)
-├── assets/empire-lambda-symbolic.svg
+├── assets/
+│   ├── icons/empire-lambda-symbolic.svg    logo Λ del menú
+│   └── wallpaper/empire-mist-forest.jpg    fondo del tema (se pone a mano)
 ├── config/shell/                   prompt.bash · prompt.zsh · prompt.fish
 ├── tests/                          run-tests.sh, pruebas de applets, Cinnamon falso, esquema de prueba
 └── docs/                           maqueta HTML, script de render y PNG
@@ -338,5 +358,7 @@ Dónde se instala: `~/.themes/Empire-Mist`, `~/.local/share/cinnamon/applets/emp
 ## Licencia
 
 MIT. Consulta [LICENSE](LICENSE).
+
+El wallpaper `assets/wallpaper/empire-mist-forest.jpg` **no** está cubierto por la licencia MIT: es una fotografía de terceros y conserva los derechos de su autor.
 
 `tests/fixtures/empire-test.gschema.xml` reproduce definiciones de claves de Cinnamon, cinnamon-desktop, muffin, xapp y GNOME Terminal (GPL-2.0-or-later). Solo se usa para ejecutar las pruebas y conserva la licencia de origen.

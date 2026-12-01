@@ -1,0 +1,234 @@
+/*
+ * Empire Cinnamon — Mist Edition · GTK 3 layer
+ *
+ * Template: install.sh replaces @BASE_THEME@ with the Mint-Y variant found on
+ * the system (Mint-Y-Dark-Grey, fallback Mint-Y-Dark). Everything not listed
+ * here (switches, check boxes, progress bars, scales…) keeps the neutral grey
+ * accent of Mint-Y-Dark-Grey.
+ *
+ * Muffin (window borders) uses the "Mint-Y" metacity theme, which reads its
+ * colours from the wm_* named colours below: title centred, minimal borders.
+ */
+
+@import url("file:///usr/share/themes/@BASE_THEME@/gtk-3.0/gtk.css");
+
+/* ---------------------------------------------------------------- palette */
+@define-color mist_base        #101820;
+@define-color mist_view        #141F29;
+@define-color mist_hover       #1C2B36;
+@define-color mist_slate       #253846;
+@define-color mist_line        #22323F;
+@define-color mist_text        #B8D5E0;
+@define-color mist_dim         #86A0AC;
+@define-color mist_bright      #DCEBF1;
+
+/* named colours used by apps and by the Mint-Y metacity theme */
+@define-color theme_fg_color             #B8D5E0;
+@define-color theme_text_color           #B8D5E0;
+@define-color theme_bg_color             #101820;
+@define-color theme_base_color           #141F29;
+@define-color theme_selected_bg_color    #253846;
+@define-color theme_selected_fg_color    #DCEBF1;
+@define-color fg_color                   #B8D5E0;
+@define-color text_color                 #B8D5E0;
+@define-color bg_color                   #101820;
+@define-color base_color                 #141F29;
+@define-color selected_bg_color          #253846;
+@define-color selected_fg_color          #DCEBF1;
+@define-color insensitive_bg_color       #141F29;
+@define-color insensitive_fg_color       alpha(#86A0AC, 0.7);
+@define-color insensitive_base_color     #141F29;
+@define-color theme_unfocused_fg_color   #86A0AC;
+@define-color theme_unfocused_text_color #86A0AC;
+@define-color theme_unfocused_bg_color   #101820;
+@define-color theme_unfocused_base_color #141F29;
+@define-color borders                    #0B1117;
+@define-color unfocused_borders          #0B1117;
+@define-color warning_color              #CEB88C;
+@define-color error_color                #C48888;
+@define-color success_color              #8AB6A0;
+@define-color placeholder_text_color     #86A0AC;
+@define-color content_view_bg            #141F29;
+
+/* window borders (Muffin + metacity theme "Mint-Y") */
+@define-color wm_title                   #B8D5E0;
+@define-color wm_title_unfocused         #86A0AC;
+@define-color wm_bg                      #101820;
+@define-color wm_bg_unfocused            #101820;
+@define-color wm_highlight               #101820;
+@define-color wm_border                  #0B1117;
+@define-color wm_border_unfocused        #0B1117;
+@define-color wm_shadow                  alpha(black, 0.35);
+@define-color wm_button_close_bg         #253846;
+@define-color wm_button_close_hover_bg   #6E4446;
+@define-color wm_button_close_active_bg  #4E3438;
+@define-color wm_icon_close_bg           #DCEBF1;
+@define-color wm_button_hover_bg         #1C2B36;
+@define-color wm_button_active_bg        #253846;
+@define-color wm_icon_bg                 #B8D5E0;
+@define-color wm_icon_unfocused_bg       #86A0AC;
+@define-color wm_icon_hover_bg           #DCEBF1;
+@define-color wm_icon_active_bg          #DCEBF1;
+
+/* --------------------------------------------------------------- surfaces */
+
+.background,
+window.background {
+  color: #B8D5E0;
+  background-color: #101820; }
+
+headerbar,
+.titlebar:not(headerbar),
+window > .titlebar:not(headerbar),
+window > .titlebar:not(headerbar):backdrop,
+window.csd > .titlebar:not(headerbar),
+window.csd > .titlebar:not(headerbar):backdrop {
+  color: #B8D5E0;
+  background-color: #101820;
+  background-image: none;
+  border-color: #0B1117;
+  box-shadow: none; }
+headerbar:backdrop, .titlebar:backdrop {
+  color: #86A0AC;
+  background-color: #101820; }
+headerbar .title { color: #B8D5E0; }
+headerbar .subtitle { color: #86A0AC; }
+
+.view, iconview,
+.view text, iconview text,
+textview text,
+treeview.view,
+list, list row {
+  color: #B8D5E0;
+  background-color: #141F29; }
+
+textview border { background-color: #101820; }
+
+/* selection: slate + mist-bright, everywhere */
+.view:selected, .view:selected:focus,
+iconview:selected, iconview:selected:focus,
+treeview.view:selected, treeview.view:selected:focus,
+row:selected, row:selected:focus,
+flowbox flowboxchild:selected,
+textview text selection, textview text selection:focus,
+.view text selection, entry selection, entry selection:focus,
+calendar:selected, menuitem:selected {
+  color: #DCEBF1;
+  background-color: #253846; }
+
+row:hover, treeview.view:hover {
+  background-color: #1C2B36; }
+
+/* sidebars (Nemo, file chooser, settings) */
+.sidebar, placessidebar, placessidebar row, stacksidebar row,
+.nemo-window .sidebar,
+.nemo-window .sidebar .view,
+.nemo-window .sidebar iconview,
+.nemo-window .sidebar row {
+  color: #B8D5E0;
+  background-color: #101820; }
+.nemo-window .sidebar .view.cell:selected,
+.nemo-window .sidebar row.cell:selected {
+  color: #DCEBF1;
+  background-color: #253846; }
+.nemo-window .nemo-inactive-pane .view,
+.nemo-window .nemo-inactive-pane iconview {
+  background-color: #101820; }
+.nemo-window .nemo-window-pane widget.entry {
+  color: #B8D5E0;
+  background-color: #141F29;
+  border-color: #22323F;
+  box-shadow: inset 1px 0 #86A0AC, inset -1px 0 #86A0AC, inset 0 1px #86A0AC, inset 0 -1px #86A0AC; }
+.nemo-window grid > paned > separator {
+  background-image: linear-gradient(to bottom, #0B1117, #0B1117); }
+
+/* entries */
+entry {
+  color: #B8D5E0;
+  background-color: #141F29;
+  border-color: #22323F; }
+entry:focus {
+  border-color: #86A0AC;
+  box-shadow: none; }
+entry:disabled {
+  color: alpha(#86A0AC, 0.7);
+  background-color: #101820; }
+
+/* buttons (normal, not flat) */
+button {
+  color: #B8D5E0;
+  background-color: #1C2B36;
+  border-color: #0B1117; }
+button:hover {
+  color: #DCEBF1;
+  background-color: #22323F; }
+button:active, button:checked {
+  color: #DCEBF1;
+  background-color: #253846; }
+button:disabled {
+  color: alpha(#86A0AC, 0.6);
+  background-color: #141F29; }
+button.flat, button.sidebar-button,
+headerbar button.titlebutton {
+  background-color: transparent;
+  border-color: transparent; }
+button.flat:hover, headerbar button.titlebutton:hover {
+  background-color: #1C2B36; }
+button.suggested-action {
+  color: #DCEBF1;
+  background-color: #253846;
+  border-color: #0B1117; }
+button.destructive-action {
+  color: #E4C4C4;
+  background-color: #4E3438;
+  border-color: #0B1117; }
+
+/* notebook tabs (GNOME Terminal tabs, Xed…) */
+notebook > header {
+  background-color: #101820;
+  border-color: #0B1117; }
+notebook > header tab { color: #86A0AC; }
+notebook > header tab:hover { color: #B8D5E0; background-color: #1C2B36; }
+notebook > header tab:checked { color: #DCEBF1; background-color: #141F29; }
+notebook > stack:not(:only-child) { background-color: #141F29; }
+
+/* menus and popovers: 100 % opaque, 6 px radius, small shadow */
+menu, .menu, .context-menu {
+  color: #B8D5E0;
+  background-color: #101820;
+  border: 1px solid #22323F; }
+.csd menu, .csd .menu, .csd .context-menu {
+  border-radius: 6px; }
+menu menuitem:hover, .menu menuitem:hover, .context-menu menuitem:hover,
+menubar > menuitem:hover {
+  color: #DCEBF1;
+  background-color: #253846; }
+menu menuitem:disabled { color: alpha(#86A0AC, 0.6); }
+menubar { background-color: #101820; }
+
+popover.background {
+  color: #B8D5E0;
+  background-color: #101820;
+  border: 1px solid #22323F;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px alpha(black, 0.45); }
+popover.background modelbutton.flat:hover,
+popover.background .menuitem.button.flat:hover {
+  color: #DCEBF1;
+  background-color: #253846; }
+
+tooltip, tooltip.background, .tooltip {
+  color: #B8D5E0;
+  background-color: #101820;
+  border: 1px solid #253846;
+  border-radius: 5px; }
+tooltip * { color: #B8D5E0; }
+
+/* misc */
+separator { background-color: #22323F; }
+statusbar { color: #86A0AC; background-color: #101820; }
+infobar.info > revealer > box, infobar.question > revealer > box {
+  color: #DCEBF1; background-color: #253846; }
+link, *:link { color: #B8D5E0; }
+link:visited, *:link:visited { color: #86A0AC; }
+.dim-label, label.dim-label { color: #86A0AC; opacity: 1; }

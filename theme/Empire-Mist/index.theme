@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Empire-Mist
+Comment=Empire Cinnamon — Mist Edition (layer over Mint-Y-Dark-Grey)
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Empire-Mist
+MetacityTheme=Mint-Y
+ButtonLayout=:minimize,maximize,close

@@ -1,0 +1,12 @@
+# Editor / OS noise
+*~
+*.swp
+.DS_Store
+.idea/
+.vscode/
+__pycache__/
+
+# Never commit personal state: backups and local overrides stay in $HOME
+/backups/
+*.local
+*.bak

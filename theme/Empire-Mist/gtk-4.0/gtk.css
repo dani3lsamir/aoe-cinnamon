@@ -1,0 +1,70 @@
+/*
+ * Empire Cinnamon — Mist Edition · GTK 4 layer (non-libadwaita apps)
+ *
+ * libadwaita apps ignore GTK themes; with org.x.apps.portal color-scheme set
+ * to prefer-dark they use their own dark style.
+ * Template: install.sh replaces @BASE_THEME_GTK4@ with the Mint-Y variant
+ * that ships a gtk-4.0 folder.
+ */
+
+@import url("file:///usr/share/themes/@BASE_THEME_GTK4@/gtk-4.0/gtk.css");
+
+@define-color theme_fg_color          #B8D5E0;
+@define-color theme_text_color        #B8D5E0;
+@define-color theme_bg_color          #101820;
+@define-color theme_base_color        #141F29;
+@define-color theme_selected_bg_color #253846;
+@define-color theme_selected_fg_color #DCEBF1;
+@define-color borders                 #0B1117;
+@define-color warning_color           #CEB88C;
+@define-color error_color             #C48888;
+@define-color success_color           #8AB6A0;
+
+window.background, .background {
+  color: #B8D5E0;
+  background-color: #101820; }
+
+headerbar {
+  color: #B8D5E0;
+  background-color: #101820;
+  background-image: none;
+  border-color: #0B1117;
+  box-shadow: none; }
+
+.view, textview > text, list, listview, columnview, gridview {
+  color: #B8D5E0;
+  background-color: #141F29; }
+
+.view:selected, listview > row:selected, list > row:selected,
+gridview > child:selected, columnview > listview > row:selected,
+text selection, entry > text > selection {
+  color: #DCEBF1;
+  background-color: #253846; }
+
+entry {
+  color: #B8D5E0;
+  background-color: #141F29;
+  border-color: #22323F; }
+entry:focus-within { border-color: #86A0AC; box-shadow: none; outline-color: #86A0AC; }
+
+button {
+  color: #B8D5E0;
+  background-color: #1C2B36;
+  border-color: #0B1117; }
+button:hover { color: #DCEBF1; background-color: #22323F; }
+button:active, button:checked { color: #DCEBF1; background-color: #253846; }
+button.flat, headerbar button.titlebutton { background-color: transparent; border-color: transparent; }
+
+popover > contents, popover.menu > contents {
+  color: #B8D5E0;
+  background-color: #101820;
+  border: 1px solid #22323F;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px alpha(black, 0.45); }
+popover modelbutton:hover { color: #DCEBF1; background-color: #253846; }
+
+tooltip, tooltip.background {
+  color: #B8D5E0;
+  background-color: #101820;
+  border: 1px solid #253846;
+  border-radius: 5px; }

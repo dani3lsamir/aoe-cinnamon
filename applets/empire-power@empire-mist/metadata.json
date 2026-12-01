@@ -1,0 +1,8 @@
+{
+    "uuid": "empire-power@empire-mist",
+    "name": "Empire Power",
+    "description": "One power icon with Lock, Sleep, Log Out, Restart and Shut Down. Uses the native Cinnamon session actions and their confirmation dialogs. Part of Empire Cinnamon — Mist Edition.",
+    "version": "1.0.0",
+    "max-instances": 1,
+    "website": "https://github.com/dani3lsamir/aoe-cinnamon"
+}

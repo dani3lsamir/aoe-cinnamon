@@ -1,0 +1,29 @@
+/* Empire Ages — Mist palette. Loaded by Cinnamon on top of the active theme. */
+
+.applet-box.empire-ages {
+  padding: 0 2px;
+  spacing: 2px; }
+  .applet-box.empire-ages:hover {
+    background-color: transparent; }
+
+.empire-age {
+  border-radius: 5px;
+  padding: 0 6px 2px 6px;
+  color: #86A0AC;               /* mist-dim: inactive */
+  background-color: transparent;
+  transition-duration: 0; }
+  .empire-age:hover {
+    color: #B8D5E0;
+    background-color: #1C2B36; } /* hover */
+  .empire-age:checked {
+    color: #DCEBF1;
+    background-color: #253846; } /* slate capsule */
+
+.empire-age-label {
+  font-weight: normal; }
+
+.empire-age-mark {
+  width: 10px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: #B8D5E0; }  /* mist underline */

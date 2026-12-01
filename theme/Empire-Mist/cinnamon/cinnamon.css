@@ -1,0 +1,393 @@
+/*
+ * Empire Cinnamon — Mist Edition
+ * Cinnamon (St) theme layer.
+ *
+ * This file is a template: install.sh replaces @BASE_THEME@ with the Mint-Y
+ * variant found on the system (Mint-Y-Dark-Grey, or Mint-Y-Dark as fallback)
+ * and copies it to ~/.themes/Empire-Mist/cinnamon/cinnamon.css.
+ *
+ * Everything not restyled here (expo, OSK, polkit, sliders, ...) keeps the
+ * look of the base theme, which is updated by Mint as usual.
+ *
+ * Palette "Mist"
+ *   base        #101820   bar, menus, popups, dialogs
+ *   view        #141F29   lists, entries, sub-menus
+ *   hover       #1C2B36   hover
+ *   slate       #253846   selection, active desktop, pressed item
+ *   mist        #B8D5E0   text and icons (11.6:1 on base)
+ *   mist-dim    #86A0AC   inactive text (6.5:1 on base)
+ *   mist-bright #DCEBF1   selected text
+ *   line        #22323F   separators and thin borders
+ *   semantic    error #C48888 · warning #CEB88C · ok #8AB6A0 (desaturated)
+ */
+
+@import url("file:///usr/share/themes/@BASE_THEME@/cinnamon/cinnamon.css");
+
+stage {
+  color: #B8D5E0; }
+
+/* ------------------------------------------------------------------ panel */
+
+#panel {
+  color: #B8D5E0;
+  font-weight: normal; }
+
+.panel-top, .panel-bottom, .panel-left, .panel-right {
+  color: #B8D5E0;
+  background-color: #101820;   /* 100 % opaque */
+  background-image: none;
+  border: none;
+  box-shadow: none; }
+
+/* a single hairline towards the desktop, barely visible */
+.panel-top    { border-bottom: 1px solid #0B1117; }
+.panel-bottom { border-top: 1px solid #0B1117; }
+
+.panelLeft:ltr  { padding-left: 2px; }
+.panelRight:ltr { padding-right: 2px; }
+
+.applet-box {
+  padding: 0 6px;
+  color: #B8D5E0;
+  text-shadow: none;
+  transition-duration: 0; }
+  .applet-box:hover {
+    color: #DCEBF1;
+    background-color: #1C2B36; }
+  .applet-box:checked {
+    color: #DCEBF1;
+    background-color: #253846; }
+
+.applet-label {
+  font-weight: normal;
+  color: #B8D5E0; }
+  .applet-label:hover, .applet-label:checked,
+  .applet-box:hover .applet-label, .applet-box:checked .applet-label {
+    color: #DCEBF1; }
+
+.applet-icon, .system-status-icon {
+  color: #B8D5E0; }
+  .applet-icon:hover, .applet-icon:checked,
+  .applet-box:hover > .applet-icon, .applet-box:checked > .applet-icon,
+  .applet-box:hover > .system-status-icon, .applet-box:checked > .system-status-icon {
+    color: #DCEBF1; }
+
+.system-status-icon.warning { color: #CEB88C; }
+.system-status-icon.error   { color: #C48888; }
+
+.applet-separator-line, .applet-separator-line-vertical {
+  background: #22323F; }
+
+/* ------------------------------------------------ window list (GWL)
+ * Panel at the top: the indicator line sits at the bottom edge of each
+ * button. St borders span the whole button, so the "short" line is as wide
+ * as the icon plus 5 px of padding on each side (28 px for 18 px icons), and a
+ * 1 px margin keeps the lines of neighbouring apps apart.
+ *   running (:active) -> 2 px line in mist-dim
+ *   focused (:focus)  -> slate background + 2 px line in mist
+ */
+.grouped-window-list-item-box {
+  margin: 0 1px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #B8D5E0;
+  border-color: transparent;
+  transition-duration: 0; }
+  .grouped-window-list-item-box.top, .grouped-window-list-item-box.bottom {
+    border-bottom-width: 2px;
+    border-top-width: 0; }
+  .grouped-window-list-item-box:hover {
+    color: #DCEBF1;
+    background-color: #1C2B36; }
+  .grouped-window-list-item-box:active, .grouped-window-list-item-box:checked {
+    color: #DCEBF1;
+    border-color: #86A0AC; }
+  .grouped-window-list-item-box:focus {
+    color: #DCEBF1;
+    background-color: #253846;
+    border-color: #B8D5E0; }
+  .grouped-window-list-item-box .progress {
+    background-color: rgba(184, 213, 224, 0.55); }
+
+.grouped-window-list-item-demands-attention {
+  background-gradient-start: #6E4446;
+  background-gradient-end: #6E4446; }
+
+.grouped-window-list-badge {
+  background-color: #253846; }
+
+.grouped-window-list-number-label,
+.grouped-window-list-notifications-badge-label {
+  color: #DCEBF1; }
+
+.grouped-window-list-thumbnail-menu {
+  color: #B8D5E0;
+  background-color: #101820;
+  border: 1px solid #22323F;
+  border-radius: 6px; }
+  .grouped-window-list-thumbnail-menu .item-box {
+    border-radius: 5px; }
+  .grouped-window-list-thumbnail-menu .item-box:outlined {
+    background-color: #1C2B36;
+    border: 1px solid #22323F; }
+  .grouped-window-list-thumbnail-menu .item-box:selected {
+    background-color: #253846;
+    border: 1px solid #86A0AC; }
+
+/* ------------------------------------------------- menus and popups */
+
+.menu, .popup-combo-menu {
+  color: #B8D5E0;
+  background-color: #101820;   /* 100 % opaque */
+  border: 1px solid #22323F;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); }
+  .menu-top, .menu-bottom, .menu-left, .menu-right {
+    border-radius: 6px; }
+
+.popup-sub-menu {
+  background-color: #141F29;
+  box-shadow: none; }
+
+.popup-menu-item {
+  color: #B8D5E0; }
+  .popup-menu-item:active {
+    color: #DCEBF1;
+    background-color: #253846; }
+  .popup-menu-item:insensitive {
+    color: rgba(134, 160, 172, 0.6); }
+
+.popup-inactive-menu-item { color: #86A0AC; }
+
+.popup-combobox-item:hover, .popup-combobox-item:active {
+  color: #DCEBF1;
+  background-color: #253846; }
+
+.popup-separator-menu-item {
+  -gradient-start: #22323F;
+  -gradient-end: #22323F; }
+
+/* -------------------------------------------------- menu@cinnamon.org */
+
+#menu-search-entry, #appmenu-search-entry, .run-dialog-entry,
+.prompt-dialog-password-entry {
+  color: #B8D5E0;
+  background-color: #141F29;
+  border: 1px solid #22323F;
+  selection-background-color: #253846;
+  selected-color: #DCEBF1;
+  box-shadow: none; }
+  #menu-search-entry:focus, #appmenu-search-entry:focus, .run-dialog-entry:focus,
+  .prompt-dialog-password-entry:focus,
+  #menu-search-entry:hover, #appmenu-search-entry:hover, .run-dialog-entry:hover,
+  .prompt-dialog-password-entry:hover {
+    color: #DCEBF1;
+    background-color: #141F29;
+    border: 1px solid #86A0AC;
+    box-shadow: none; }
+  #menu-search-entry StLabel.hint-text, #appmenu-search-entry StLabel.hint-text {
+    color: rgba(134, 160, 172, 0.7); }
+
+/* classic menu (Cinnamon 6.0 - 6.4) */
+.menu-favorites-box, .menu-places-box {
+  background-color: #141F29;
+  border: 1px solid #22323F; }
+.menu-favorites-button:hover, .menu-places-button:hover {
+  background-color: #1C2B36; }
+.menu-application-button, .menu-category-button {
+  color: #B8D5E0; }
+.menu-application-button-selected, .menu-category-button-selected {
+  color: #DCEBF1;
+  background-color: #253846; }
+.menu-category-button:hover {
+  background-color: #1C2B36; }
+.menu-category-button-greyed {
+  color: rgba(134, 160, 172, 0.5); }
+.menu-selected-app-title { color: #DCEBF1; }
+.menu-selected-app-description { color: #86A0AC; }
+
+/* new menu (Cinnamon 6.6) */
+.appmenu-sidebar {
+  background-color: #141F29;
+  border-color: #22323F; }
+.appmenu-sidebar-button:hover, .appmenu-system-button:hover {
+  background-color: #1C2B36;
+  border-color: #22323F; }
+.appmenu-system-button {
+  border: 1px solid #22323F; }
+.appmenu-application-button-description { color: #86A0AC; }
+.appmenu-application-button-selected, .appmenu-category-button-selected {
+  color: #DCEBF1;
+  background-color: #253846; }
+.appmenu-category-button:hover {
+  background-color: #1C2B36; }
+
+/* ------------------------------------------------------------ calendar */
+
+.calendar-background { color: #B8D5E0; }
+
+.calendar-month-label { color: #B8D5E0; }
+
+.calendar-day-heading,
+.calendar-week-number { color: #86A0AC; }
+
+.calendar-day, .calendar-not-today, .calendar-nonwork-day {
+  color: #B8D5E0; }
+
+.calendar-day-base:hover {
+  color: #DCEBF1;
+  background-color: #1C2B36;
+  border-radius: 5px; }
+
+.calendar-today {
+  color: #DCEBF1;
+  background-color: #253846;
+  border-radius: 5px; }
+
+.calendar-not-today:selected {
+  color: #DCEBF1;
+  background-color: rgba(184, 213, 224, 0.16);
+  border-radius: 5px; }
+
+.calendar-other-month-day { color: rgba(134, 160, 172, 0.45); }
+
+.calendar-today-day-label, .calendar-today-date-label { color: #B8D5E0; }
+.calendar-today-home-button-enabled:hover { background-color: #1C2B36; }
+
+.calendar-events-main-box {
+  background-color: #141F29;
+  border: 1px solid #22323F;
+  border-radius: 5px; }
+.calendar-events-no-events-button:hover { background-color: #1C2B36; }
+.calendar-event-button:hover { background-color: #1C2B36; border-color: #22323F; }
+.calendar-events-date-label { color: #86A0AC; }
+
+/* ------------------------------------------------------------ tooltips */
+
+#Tooltip {
+  color: #B8D5E0;
+  background-color: #101820;
+  border: 1px solid #253846;
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-weight: normal; }
+
+/* ------------------------------------------------------------- OSD */
+
+.workspace-switch-osd, .info-osd, .media-keys-osd {
+  color: #B8D5E0;
+  background-color: #101820;
+  border: 1px solid #253846;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); }
+
+.workspace-switch-osd {
+  font-weight: normal; }
+  .workspace-switch-osd-indicator {
+    background-color: #253846; }
+  .workspace-switch-osd-indicator:active {
+    background-color: #B8D5E0; }
+
+.media-keys-osd .level {
+  -barlevel-background-color: #253846;
+  -barlevel-active-background-color: #B8D5E0;
+  -barlevel-amplify-color: #CEB88C; }
+.media-keys-osd .level-bar {
+  background-color: #B8D5E0; }
+
+/* ------------------------------------------------------- notifications */
+
+#notification {
+  color: #B8D5E0;
+  background-color: #101820;
+  border: 1px solid #253846;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); }
+
+.popup-menu #notification {
+  color: #B8D5E0;
+  background-color: #141F29;
+  border-image: none;
+  border: 1px solid #22323F;
+  border-radius: 5px;
+  box-shadow: none; }
+
+.notification-button, .notification-icon-button, .sound-button,
+.popup-menu #notification .notification-button,
+.popup-menu #notification .notification-icon-button {
+  color: #B8D5E0;
+  background-color: #1C2B36;
+  border: 1px solid #22323F;
+  border-radius: 5px;
+  box-shadow: none; }
+  .notification-button:hover, .notification-icon-button:hover, .sound-button:hover,
+  .notification-button:focus, .notification-icon-button:focus, .sound-button:focus {
+    color: #DCEBF1;
+    background-color: #253846;
+    border: 1px solid #253846;
+    box-shadow: none; }
+  .notification-button:active, .notification-icon-button:active, .sound-button:active {
+    color: #DCEBF1;
+    background-color: #253846;
+    border: 1px solid #86A0AC;
+    box-shadow: none; }
+
+/* ---------------------------------------------- dialogs (end session…) */
+
+.dialog, .modal-dialog {
+  color: #B8D5E0;
+  background-color: #101820;
+  border: 1px solid #253846;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); }
+
+.dialog .dialog-button {
+  color: #B8D5E0;
+  background-color: #1C2B36;
+  border: 1px solid #22323F;
+  box-shadow: none; }
+  .dialog .dialog-button:hover, .dialog .dialog-button:focus {
+    color: #DCEBF1;
+    background-color: #253846;
+    border-color: #253846; }
+  .dialog .dialog-button:default {
+    color: #DCEBF1;
+    background-color: #253846;
+    border-color: #86A0AC; }
+  .dialog .dialog-button:destructive-action {
+    color: #E4C4C4;
+    background-color: #3A2A2E;
+    border-color: #4E3438; }
+
+/* ---------------------------------------------------------- alt + tab */
+
+.switcher-list {
+  color: #B8D5E0;
+  background-color: #101820;
+  border: 1px solid #253846;
+  border-radius: 6px; }
+  .switcher-list .item-box:outlined {
+    background-color: #1C2B36;
+    border: 1px solid #22323F; }
+  .switcher-list .item-box:selected {
+    color: #DCEBF1;
+    background-color: #253846;
+    border: 0 solid #253846; }
+
+/* ---------------------------------------------------------- misc */
+
+StScrollBar StButton#vhandle, StScrollBar StButton#hhandle {
+  background-color: #253846; }
+  StScrollBar StButton#vhandle:hover, StScrollBar StButton#hhandle:hover {
+    background-color: #86A0AC; }
+
+.slider {
+  -slider-background-color: #253846;
+  -slider-active-background-color: #B8D5E0; }
+
+.cinnamon-link { color: #B8D5E0; }
+  .cinnamon-link:hover { color: #DCEBF1; }
+
+.tile-preview, .tile-hud {
+  background-color: rgba(184, 213, 224, 0.12);
+  border: 1px solid #86A0AC; }

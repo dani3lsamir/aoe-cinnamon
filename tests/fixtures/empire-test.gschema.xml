@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Test fixture for Empire Cinnamon: only the keys the installer reads or writes.
+  Key names, types, defaults and enums are copied from the upstream schemas of
+  Cinnamon 6.6, cinnamon-desktop 6.4, muffin 6.4, xapp and GNOME Terminal 3.52
+  (all GPL-2.0-or-later); used only to run the tests with a real gsettings/dconf.
+-->
+<schemalist>
+  <enum id="org.x.apps.portal.ColorScheme">
+    <value nick="default" value="0" />
+    <value nick="prefer-dark" value="1" />
+    <value nick="prefer-light" value="2" />
+  </enum>
+  <enum id="org.gnome.Terminal.ScrollbarPolicy">
+    <value nick="always" value="0" />
+    <value nick="never" value="2" />
+  </enum>
+  <enum id="org.gnome.Terminal.Cursor.Shape">
+    <value nick="block" value="0" />
+    <value nick="ibeam" value="1" />
+    <value nick="underline" value="2" />
+  </enum>
+  <schema id="org.cinnamon" path="/org/cinnamon/">
+    <key name="enabled-applets" type="as">
+      <default>['panel1:left:0:menu@cinnamon.org', 'panel1:left:1:separator@cinnamon.org', 'panel1:left:2:grouped-window-list@cinnamon.org', 'panel1:right:0:systray@cinnamon.org', 'panel1:right:1:xapp-status@cinnamon.org', 'panel1:right:2:notifications@cinnamon.org', 'panel1:right:3:printers@cinnamon.org', 'panel1:right:4:removable-drives@cinnamon.org', 'panel1:right:5:keyboard@cinnamon.org', 'panel1:right:6:favorites@cinnamon.org', 'panel1:right:7:network@cinnamon.org', 'panel1:right:8:sound@cinnamon.org', 'panel1:right:9:power@cinnamon.org', 'panel1:right:10:calendar@cinnamon.org', 'panel1:right:11:cornerbar@cinnamon.org']</default>
+    </key>
+    <key name="next-applet-id" type="i">
+      <default>0</default>
+    </key>
+    <key name="panels-enabled" type="as">
+      <default>['1:0:bottom']</default>
+    </key>
+    <key name="panels-autohide" type="as">
+      <default>['1:false']</default>
+    </key>
+    <key name="panels-height" type="as">
+      <default>['1:40']</default>
+    </key>
+    <key name="panel-zone-icon-sizes" type="s">
+      <default>'[{"panelId": 1, "left": 0, "center": 0, "right": 24}]'</default>
+    </key>
+    <key name="panel-zone-symbolic-icon-sizes" type="s">
+      <default>'[{"panelId": 1, "left": 28, "center": 28, "right": 16}]'</default>
+    </key>
+    <key name="panel-zone-text-sizes" type="s">
+      <default>'[{"panelId": 1, "left":0.0, "center":0.0, "right":0.0}]'</default>
+    </key>
+    <key name="desktop-effects-on-dialogs" type="b">
+      <default>true</default>
+    </key>
+    <key name="desktop-effects-on-menus" type="b">
+      <default>true</default>
+    </key>
+    <key name="desktop-effects-workspace" type="b">
+      <default>true</default>
+    </key>
+    <key name="desktop-effects" type="b">
+      <default>true</default>
+    </key>
+    <key name="desktop-effects-change-size" type="b">
+      <default>true</default>
+    </key>
+    <key name="startup-animation" type="b">
+      <default>true</default>
+    </key>
+    <key name="workspace-osd-visible" type="b">
+      <default>true</default>
+    </key>
+    <key name="panel-edit-mode" type="b">
+      <default>false</default>
+    </key>
+    <key name="enable-vfade" type="b">
+      <default>true</default>
+    </key>
+    <key name="app-menu-icon-name" type="s">
+      <default>"cinnamon-symbolic"</default>
+    </key>
+  </schema>
+  <schema id="org.cinnamon.theme" path="/org/cinnamon/theme/">
+    <key name="name" type="s">
+      <default>""</default>
+    </key>
+  </schema>
+  <schema id="org.cinnamon.desktop.interface" path="/org/cinnamon/desktop/interface/">
+    <key name="icon-theme" type="s">
+      <default>'gnome'</default>
+    </key>
+    <key name="gtk-theme" type="s">
+      <default>'Adwaita'</default>
+    </key>
+  </schema>
+  <schema id="org.cinnamon.desktop.wm.preferences" path="/org/cinnamon/desktop/wm/preferences/">
+    <key name="button-layout" type="s">
+      <default>'menu:minimize,maximize,close'</default>
+    </key>
+    <key name="theme" type="s">
+      <default>'Adwaita'</default>
+    </key>
+    <key name="num-workspaces" type="i">
+      <default>4</default>
+      <range min="1" max="36" />
+    </key>
+    <key name="workspace-names" type="as">
+      <default>[]</default>
+    </key>
+  </schema>
+  <schema id="org.cinnamon.desktop.lockdown" path="/org/cinnamon/desktop/lockdown/">
+    <key name="disable-lock-screen" type="b">
+      <default>false</default>
+    </key>
+    <key name="disable-log-out" type="b">
+      <default>false</default>
+    </key>
+  </schema>
+  <schema id="org.cinnamon.muffin" path="/org/cinnamon/muffin/">
+    <key name="dynamic-workspaces" type="b">
+      <default>false</default>
+    </key>
+  </schema>
+  <schema id="org.x.apps.portal" path="/org/x/apps/portal/">
+    <key name="color-scheme" enum="org.x.apps.portal.ColorScheme">
+      <default>'default'</default>
+    </key>
+  </schema>
+  <schema id="org.gnome.Terminal.SettingsList">
+    <key name="list" type="as">
+      <default>[]</default>
+    </key>
+    <key name="default" type="s">
+      <default>''</default>
+    </key>
+  </schema>
+  <schema id="org.gnome.Terminal.ProfilesList" extends="org.gnome.Terminal.SettingsList" path="/org/gnome/terminal/legacy/profiles:/">
+    <override name="list">['b1dcc9dd-5262-4d8d-a863-c897e6d979b9']</override>
+    <override name="default">'b1dcc9dd-5262-4d8d-a863-c897e6d979b9'</override>
+  </schema>
+  <schema id="org.gnome.Terminal.Legacy.Profile">
+    <key name="visible-name" type="s">
+      <default>'Unnamed'</default>
+    </key>
+    <key name="foreground-color" type="s">
+      <default>'#171421'</default>
+    </key>
+    <key name="background-color" type="s">
+      <default>'#ffffff'</default>
+    </key>
+    <key name="bold-color-same-as-fg" type="b">
+      <default>true</default>
+    </key>
+    <key name="cursor-colors-set" type="b">
+      <default>false</default>
+    </key>
+    <key name="cursor-background-color" type="s">
+      <default>'#000000'</default>
+    </key>
+    <key name="cursor-foreground-color" type="s">
+      <default>'#ffffff'</default>
+    </key>
+    <key name="highlight-colors-set" type="b">
+      <default>false</default>
+    </key>
+    <key name="highlight-background-color" type="s">
+      <default>'#000000'</default>
+    </key>
+    <key name="highlight-foreground-color" type="s">
+      <default>'#ffffff'</default>
+    </key>
+    <key name="scrollbar-policy" enum="org.gnome.Terminal.ScrollbarPolicy">
+      <default>'always'</default>
+    </key>
+    <key name="cursor-shape" enum="org.gnome.Terminal.Cursor.Shape">
+      <default>'block'</default>
+    </key>
+    <key name="palette" type="as">
+      <default>['#171421',
+                '#c01c28',
+                '#26a269',
+                '#a2734c',
+                '#12488b',
+                '#a347ba',
+                '#2aa1b3',
+                '#d0cfcc',
+                '#5e5c64',
+                '#f66151',
+                '#33da7a',
+                '#e9ad0c',
+                '#2a7bde',
+                '#c061cb',
+                '#33c7de',
+                '#ffffff']</default>
+    </key>
+    <key name="font" type="s">
+      <default>'Monospace 12'</default>
+    </key>
+    <key name="use-theme-colors" type="b">
+      <default>true</default>
+    </key>
+    <key name="use-system-font" type="b">
+      <default>true</default>
+    </key>
+    <key name="use-transparent-background" type="b">
+      <default>false</default>
+    </key>
+  </schema>
+</schemalist>

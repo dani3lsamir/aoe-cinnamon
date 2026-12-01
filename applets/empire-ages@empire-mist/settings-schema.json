@@ -1,0 +1,21 @@
+{
+    "head": {
+        "type": "header",
+        "description": "Empire Ages"
+    },
+    "font-family": {
+        "type": "entry",
+        "default": "serif",
+        "description": "Font of the numerals",
+        "tooltip": "Any fontconfig family, e.g. serif, DejaVu Serif, Noto Serif. Empty = panel font."
+    },
+    "margin": {
+        "type": "spinbutton",
+        "default": 2,
+        "min": 0,
+        "max": 8,
+        "step": 1,
+        "units": "px",
+        "description": "Gap between the capsule and the panel edges"
+    }
+}

@@ -1,0 +1,8 @@
+{
+    "uuid": "empire-ages@empire-mist",
+    "name": "Empire Ages",
+    "description": "Workspace switcher with Roman numerals (I II III). Workspace names appear in the tooltip. Part of Empire Cinnamon — Mist Edition.",
+    "version": "1.0.0",
+    "max-instances": -1,
+    "website": "https://github.com/dani3lsamir/aoe-cinnamon"
+}
